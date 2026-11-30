@@ -27,5 +27,7 @@ Complete documentation for upgrading `wire-server` deployments.
   - [Wire Server 5.38.0](config-references/wire-server-5.38.0.md)
   - [Wire Server 5.39.0](config-references/wire-server-5.39.0.md)
   - [SFTD 5.2.0](config-references/sftd-5.2.0.md)
+  - [coturn 5.6.0](config-references/coturn-5.6.0.md)
+  - [ingress-nginx-controller 6.1.0](config-references/ingress-nginx-controller-6.1.0.md)
 
 ## 6. [Wire Server Upgrade: 5.5 to 5.25](upgrade-5.5-5.25.md)

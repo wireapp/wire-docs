@@ -8,7 +8,7 @@ Build manifest: [build.json](https://raw.githubusercontent.com/wireapp/wire-buil
 
 Coming from `5.37.0`.
 
-You can also upgrade directly from `5.35.0`. Releases `5.36.0` and `5.37.0` have no mandatory intermediate step: the `cassandra-migrations` job applies all pending Cassandra schema versions, and the services apply all pending PostgreSQL migrations in order at startup. Read the [5.36.0](wire-server-5.36.0.md) and [5.37.0](wire-server-5.37.0.md) notes too, because their configuration changes also apply. If you deploy `ldap-scim-bridge`, upgrade it to `7.0.0` before you leave `5.35.0` (see [5.36.0](wire-server-5.36.0.md#scim-roles-and-entitlements-only-if-you-use-scim)).
+You can also upgrade directly from `5.35.0`. Releases `5.36.0` and `5.37.0` have no mandatory intermediate step: the `cassandra-migrations` job applies all pending Cassandra schema versions, and the services apply all pending PostgreSQL migrations in order at startup. Read the [5.36.0](wire-server-5.36.0.md) and [5.37.0](wire-server-5.37.0.md) notes too, because their configuration changes also apply. If you deploy `ldap-scim-bridge`, upgrade it to `7.0.0` before you leave `5.35.0` (see [5.36.0](wire-server-5.36.0.md#prerequisite-scim-roles-and-entitlements-only-if-you-use-scim)).
 
 No known bugs at this release.
 

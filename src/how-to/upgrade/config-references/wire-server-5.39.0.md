@@ -79,7 +79,7 @@ The chart renders it into galley and background-worker.
 
 ### 4. `ldap-scim-bridge` (only if you deploy it)
 
-wire-server no longer publishes the `ldap-scim-bridge` chart. Take it from `oci://quay.io/wire/charts/stable/ldap-scim-bridge` (version `6.0.0` and later). The `5.x` charts that are already published stay available.
+wire-server no longer publishes the `ldap-scim-bridge` chart. Take it from `oci://quay.io/wire/charts/stable/ldap-scim-bridge` (version `7.0.0` and later). Versions before `7.0.0` do not work with wire-server `5.36.0` and later. See [SCIM `roles` and `entitlements`](wire-server-5.36.0.md#scim-roles-and-entitlements-only-if-you-use-scim). The `5.x` charts that are already published stay available.
 
 ## Database migrations
 

@@ -16,6 +16,26 @@ This release finalizes API version `v18`. The new development version is `v19`.
 
 No mandatory Helm value change is required for a standard upgrade.
 
+### SCIM `roles` and `entitlements` (only if you use SCIM)
+
+SCIM user objects now return `roles` and `entitlements` as objects, as RFC 7643 specifies:
+
+```json
+"roles": [{"value": "member"}]
+```
+
+Before, they were plain strings (`"roles": ["member"]`). The input still accepts the old format. See [wire-server#5440](https://github.com/wireapp/wire-server/pull/5440).
+
+`ldap-scim-bridge` before `7.0.0` cannot read the new format. Its sync stops with this error:
+
+```text
+DecodeFailure "Error in $.resources[0].roles[0]: parsing Text failed, expected String, but encountered Object"
+```
+
+If you deploy `ldap-scim-bridge`, upgrade it to `7.0.0` or later while wire-server is still on `5.35.0`, before you upgrade wire-server. Take the chart from `oci://quay.io/wire/charts/stable/ldap-scim-bridge`. Make sure that the next sync completes.
+
+If you use other SCIM clients that read users, make sure that they support the new format before you upgrade.
+
 The release adds one Cassandra schema migration for `brig` (version `94`). It reduces `gc_grace_seconds` on some user tables. The `cassandra-migrations` job applies it during the `wire-server` upgrade. Make sure that the job completes before you continue.
 
 The release adds one PostgreSQL migration (`20260625104559-add-user-migration-pending-deletes`). The services apply it at startup.

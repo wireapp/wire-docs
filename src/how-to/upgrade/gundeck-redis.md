@@ -12,10 +12,12 @@ The presence store is temporary data:
 - cannon writes the entry again each time a client opens a websocket connection.
 - gundeck reads presences only from the main Redis instance (`gundeck.config.redis`).
 
-The effect of a missing entry depends on how the client gets notifications:
+If the entry of a connected client is missing:
 
-- **Clients that use consumable notifications (RabbitMQ):** gundeck sends their notifications through RabbitMQ and does not read presences for them. A missing entry has no effect.
-- **Other clients:** gundeck stores each notification in the notification stream before it delivers it, independent of Redis. If the entry is missing, gundeck does not send the notification through the open websocket connection. It sends a native push notification instead, if the client has a push token. The client gets the stored notifications from the notification stream when it reconnects. Transient events, for example typing indicators, are not stored. The client does not get these events until it reconnects.
+- gundeck still stores each notification in the notification stream before it delivers it. This does not depend on Redis.
+- gundeck does not send the notification through the open websocket connection. It sends a native push notification instead, if the client has a push token.
+- The client gets the stored notifications from the notification stream when it reconnects.
+- Transient events, for example typing indicators, are not stored. The client does not get these events.
 
 Thus you do not have to copy data from the old Redis instance to the new one. You only have to make sure that all connected clients register their presence in the new instance.
 
@@ -137,7 +139,7 @@ Use the upgrade procedure of your Redis distribution or service provider.
 
 If the upgrade keeps the data, no more steps are necessary.
 
-If the upgrade starts with an empty instance (for example, a Redis instance with no persistence), gundeck does not know the open connections. Clients that do not use consumable notifications and stay connected do not get notifications through their websocket connection until they reconnect. See [What gundeck keeps in Redis](#what-gundeck-keeps-in-redis). To make all clients reconnect, restart cannon after the upgrade:
+If the upgrade starts with an empty instance (for example, a Redis instance with no persistence), gundeck does not know the open connections. Clients that stay connected do not get notifications through their websocket connection until they reconnect. See [What gundeck keeps in Redis](#what-gundeck-keeps-in-redis). To make all clients reconnect, restart cannon after the upgrade:
 
 ```sh
 kubectl -n <namespace> rollout restart statefulset cannon

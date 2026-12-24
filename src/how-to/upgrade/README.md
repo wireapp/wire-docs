@@ -31,3 +31,5 @@ Complete documentation for upgrading `wire-server` deployments.
   - [ingress-nginx-controller 6.1.0](config-references/ingress-nginx-controller-6.1.0.md)
 
 ## 6. [Wire Server Upgrade: 5.5 to 5.25](upgrade-5.5-5.25.md)
+
+## 7. [Upgrade the Redis instance of gundeck](gundeck-redis.md)

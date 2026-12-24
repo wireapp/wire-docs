@@ -26,6 +26,8 @@ The release declares these minimum versions of its dependencies. Check them befo
 | Redis | `>= 7.0.0` |
 | RabbitMQ | `>= 3.13.0` |
 
+To move gundeck from an older Redis version, see [Upgrade the Redis instance of gundeck](../gundeck-redis.md).
+
 ## What must change
 
 ### 1. Move `conversationCodes` off `cassandra` before the upgrade

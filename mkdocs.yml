@@ -39,6 +39,7 @@ nav:
       - Preparing an upgrade: how-to/upgrade/02-preparing.md
       - Upgrade process: how-to/upgrade/03-upgrade.md
       - Troubleshooting: how-to/upgrade/04-troubleshooting.md
+      - Upgrade the Redis instance of gundeck: how-to/upgrade/gundeck-redis.md
       - Configuration Reference:
           - Overview: how-to/upgrade/05-config-reference.md
           - Wire Server upgrade 5.5 to 5.25 : how-to/upgrade/upgrade-5.5-5.25.md
